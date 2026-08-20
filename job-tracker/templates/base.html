@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobTracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="{{ url_for('main.index') }}" class="brand">JobTracker</a>
+            <nav class="nav-links">
+                <a href="{{ url_for('main.jobs') }}">Browse Jobs</a>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_employer %}
+                        <a href="{{ url_for('employer.dashboard') }}">My Jobs</a>
+                        <a href="{{ url_for('employer.new_job') }}">Post a Job</a>
+                    {% else %}
+                        <a href="{{ url_for('applications.dashboard') }}">My Applications</a>
+                    {% endif %}
+                    <a href="{{ url_for('applications.profile') }}">Profile</a>
+                    <a href="{{ url_for('auth.logout') }}">Logout ({{ current_user.name }})</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn-nav">Sign Up</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 JobTracker</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

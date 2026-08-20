@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} — JobTracker{% endblock %}
+{% block content %}
+    <div class="card">
+        <div class="page-header">
+            <div>
+                <h1>{{ job.title }}</h1>
+                <div class="job-meta">
+                    {{ job.employer.company_name or job.employer.name }} &middot; {{ job.location }}
+                    {% if job.salary_range %} &middot; {{ job.salary_range }}{% endif %}
+                </div>
+            </div>
+            <span class="badge">{{ job.job_type.replace('-', ' ')|title }}</span>
+        </div>
+
+        <h3>Description</h3>
+        <p style="white-space: pre-line;">{{ job.description }}</p>
+
+        {% if job.status != 'open' %}
+            <p class="text-muted"><em>This job is no longer accepting applications.</em></p>
+        {% elif current_user.is_authenticated and current_user.is_applicant %}
+            <h3>Apply</h3>
+            <form method="POST" action="{{ url_for('applications.apply', job_id=job.id) }}">
+                <div class="form-group">
+                    <label for="cover_letter">Cover letter (optional)</label>
+                    <textarea id="cover_letter" name="cover_letter" placeholder="Why are you a good fit?"></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Application</button>
+            </form>
+        {% elif current_user.is_authenticated and current_user.is_employer %}
+            <p class="text-muted"><em>Employer accounts can't apply to jobs.</em></p>
+        {% else %}
+            <p><a href="{{ url_for('auth.login', next=request.path) }}" class="btn">Log in to apply</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

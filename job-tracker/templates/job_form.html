@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Job' if job else 'Post a Job' }} — JobTracker{% endblock %}
+{% block content %}
+    <div class="card form-card">
+        <h1>{{ 'Edit Job' if job else 'Post a Job' }}</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="title">Job title</label>
+                <input type="text" id="title" name="title" value="{{ job.title if job else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" required>{{ job.description if job else '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" value="{{ job.location if job else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="job_type">Job type</label>
+                <select id="job_type" name="job_type" required>
+                    {% for t in JOB_TYPES %}
+                        <option value="{{ t }}" {% if job and job.job_type == t %}selected{% endif %}>{{ t.replace('-', ' ')|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="salary_range">Salary range (optional)</label>
+                <input type="text" id="salary_range" name="salary_range" value="{{ job.salary_range if job else '' }}" placeholder="e.g. $60,000 - $80,000">
+            </div>
+
+            {% if job %}
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="open" {% if job.status == 'open' %}selected{% endif %}>Open</option>
+                    <option value="closed" {% if job.status == 'closed' %}selected{% endif %}>Closed</option>
+                </select>
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn" style="width:100%;">{{ 'Save Changes' if job else 'Post Job' }}</button>
+        </form>
+    </div>
+{% endblock %}

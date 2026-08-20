@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Jobs — JobTracker{% endblock %}
+{% block content %}
+    <div class="page-header">
+        <h1>My Job Postings</h1>
+        <a href="{{ url_for('employer.new_job') }}" class="btn">+ Post a Job</a>
+    </div>
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <div class="card job-card">
+                <div>
+                    <h3>{{ job.title }}</h3>
+                    <div class="job-meta">
+                        {{ job.location }} &middot; {{ job.job_type.replace('-', ' ')|title }}
+                        &middot; <span class="badge">{{ job.status|title }}</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="{{ url_for('employer.applicants', job_id=job.id) }}" class="btn btn-sm">Applicants</a>
+                    <a href="{{ url_for('employer.edit_job', job_id=job.id) }}" class="btn btn-sm btn-secondary">Edit</a>
+                    <form method="POST" action="{{ url_for('employer.delete_job', job_id=job.id) }}" onsubmit="return confirm('Delete this job posting?');" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">You haven't posted any jobs yet. <a href="{{ url_for('employer.new_job') }}">Post one now</a>.</div>
+    {% endif %}
+{% endblock %}

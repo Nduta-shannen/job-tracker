@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Applicants — {{ job.title }}{% endblock %}
+{% block content %}
+    <div class="page-header">
+        <h1>Applicants for {{ job.title }}</h1>
+        <a href="{{ url_for('employer.dashboard') }}" class="btn btn-sm btn-secondary">Back to My Jobs</a>
+    </div>
+
+    {% if applications %}
+        <table>
+            <thead>
+                <tr><th>Applicant</th><th>Email</th><th>Applied</th><th>Resume</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.applicant.name }}</td>
+                        <td>{{ app.applicant.email }}</td>
+                        <td>{{ app.applied_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            {% if app.applicant.resume_url %}
+                                <a href="{{ app.applicant.resume_url }}" target="_blank">View</a>
+                            {% else %}
+                                <span class="text-muted">None</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <select class="status-select" data-app-id="{{ app.id }}">
+                                {% for s in statuses %}
+                                    <option value="{{ s }}" {% if app.status == s %}selected{% endif %}>{{ s.replace('_',' ')|title }}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">No applicants yet.</div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

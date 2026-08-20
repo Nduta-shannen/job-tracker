@@ -1,0 +1,16 @@
+{% if jobs %}
+    {% for job in jobs %}
+        <div class="card job-card">
+            <div>
+                <a href="{{ url_for('main.job_detail', job_id=job.id) }}"><h3>{{ job.title }}</h3></a>
+                <div class="job-meta">
+                    {{ job.employer.company_name or job.employer.name }} &middot; {{ job.location }}
+                    {% if job.salary_range %} &middot; {{ job.salary_range }}{% endif %}
+                </div>
+            </div>
+            <span class="badge">{{ job.job_type.replace('-', ' ')|title }}</span>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">No jobs match your search.</div>
+{% endif %}

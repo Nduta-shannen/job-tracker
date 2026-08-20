@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My Applications — JobTracker{% endblock %}
+{% block content %}
+    <h1>My Applications</h1>
+
+    {% if applications %}
+        <table>
+            <thead>
+                <tr><th>Job</th><th>Company</th><th>Applied</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td><a href="{{ url_for('main.job_detail', job_id=app.job.id) }}">{{ app.job.title }}</a></td>
+                        <td>{{ app.job.employer.company_name or app.job.employer.name }}</td>
+                        <td>{{ app.applied_at.strftime('%b %d, %Y') }}</td>
+                        <td><span class="badge badge-status-{{ app.status }}">{{ app.status.replace('_',' ')|title }}</span></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">You haven't applied to any jobs yet. <a href="{{ url_for('main.jobs') }}">Browse jobs</a>.</div>
+    {% endif %}
+{% endblock %}

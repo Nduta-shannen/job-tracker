@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Browse Jobs — JobTracker{% endblock %}
+{% block content %}
+    <h1>Browse Jobs</h1>
+
+    <div class="filters">
+        <input type="text" id="search" placeholder="Search job title..." value="{{ search }}">
+        <input type="text" id="location" placeholder="Location..." value="{{ location }}">
+        <select id="job_type">
+            <option value="">All types</option>
+            {% for t in JOB_TYPES %}
+                <option value="{{ t }}" {% if job_type == t %}selected{% endif %}>{{ t.replace('-', ' ')|title }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div id="job-results">
+        {% include "_job_list.html" %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/jobs.js') }}"></script>
+{% endblock %}

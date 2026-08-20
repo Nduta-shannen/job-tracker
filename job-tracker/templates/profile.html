@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Profile — JobTracker{% endblock %}
+{% block content %}
+    <div class="card form-card">
+        <h1>My Profile</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="name">Full name</label>
+                <input type="text" id="name" name="name" value="{{ current_user.name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="{{ current_user.email }}" disabled>
+            </div>
+
+            {% if current_user.is_employer %}
+                <div class="form-group">
+                    <label for="company_name">Company name</label>
+                    <input type="text" id="company_name" name="company_name" value="{{ current_user.company_name or '' }}">
+                </div>
+            {% else %}
+                <div class="form-group">
+                    <label for="resume_url">Resume URL</label>
+                    <input type="url" id="resume_url" name="resume_url" value="{{ current_user.resume_url or '' }}" placeholder="Link to your resume (Google Drive, etc.)">
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn" style="width:100%;">Save Changes</button>
+        </form>
+    </div>
+{% endblock %}
