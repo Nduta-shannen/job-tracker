@@ -3,6 +3,7 @@ services:
     name: job-tracker
     env: python
     plan: free
+    rootDir: job-tracker
     buildCommand: "pip install -r requirements.txt"
     startCommand: "gunicorn app:app"
     envVars:
