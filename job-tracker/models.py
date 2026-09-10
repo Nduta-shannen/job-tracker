@@ -18,7 +18,9 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False)  # 'applicant' or 'employer'
     company_name = db.Column(db.String(180), nullable=True)
-    resume_url = db.Column(db.String(300), nullable=True)
+    resume_url = db.Column(db.String(300), nullable=True)  # legacy: external link (kept for backward compatibility)
+    resume_filename = db.Column(db.String(255), nullable=True)  # stored filename on disk
+    resume_original_name = db.Column(db.String(255), nullable=True)  # original filename for display
     created_at = db.Column(db.DateTime, default=utcnow)
 
     jobs = db.relationship("Job", backref="employer", lazy=True, cascade="all, delete-orphan")

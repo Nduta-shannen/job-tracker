@@ -3,7 +3,7 @@
 {% block content %}
     <div class="card form-card">
         <h1>My Profile</h1>
-        <form method="POST">
+        <form method="POST" enctype="multipart/form-data">
             <div class="form-group">
                 <label for="name">Full name</label>
                 <input type="text" id="name" name="name" value="{{ current_user.name }}" required>
@@ -21,8 +21,14 @@
                 </div>
             {% else %}
                 <div class="form-group">
-                    <label for="resume_url">Resume URL</label>
-                    <input type="url" id="resume_url" name="resume_url" value="{{ current_user.resume_url or '' }}" placeholder="Link to your resume (Google Drive, etc.)">
+                    <label for="resume_file">Resume (PDF, DOC, or DOCX — max 5MB)</label>
+                    <input type="file" id="resume_file" name="resume_file" accept=".pdf,.doc,.docx">
+                    {% if current_user.resume_filename %}
+                        <p class="text-muted" style="margin-top:6px;">
+                            Current file: <a href="{{ url_for('applications.download_resume', user_id=current_user.id) }}">{{ current_user.resume_original_name }}</a>
+                            &mdash; uploading a new file will replace it.
+                        </p>
+                    {% endif %}
                 </div>
             {% endif %}
 

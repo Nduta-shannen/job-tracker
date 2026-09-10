@@ -18,8 +18,8 @@
                         <td>{{ app.applicant.email }}</td>
                         <td>{{ app.applied_at.strftime('%b %d, %Y') }}</td>
                         <td>
-                            {% if app.applicant.resume_url %}
-                                <a href="{{ app.applicant.resume_url }}" target="_blank">View</a>
+                            {% if app.applicant.resume_filename %}
+                                <a href="{{ url_for('applications.download_resume', user_id=app.applicant.id) }}">Download</a>
                             {% else %}
                                 <span class="text-muted">None</span>
                             {% endif %}
