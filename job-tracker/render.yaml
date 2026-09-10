@@ -16,4 +16,4 @@ services:
 databases:
   - name: job-tracker-db
     plan: free
-    rootDir: job-tracker 
+   
